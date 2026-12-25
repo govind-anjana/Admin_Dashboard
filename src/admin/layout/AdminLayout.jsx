@@ -6,6 +6,85 @@ import { layout } from "@/lib/theme"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import {
+  LayoutDashboard,
+  Users,
+  MapPin,
+  Tag,
+  FileSpreadsheet,
+  Upload,
+  BarChart2,
+  Settings,
+  LogOut,
+  UserCog,
+} from "lucide-react";
+
+const mainMenu = [
+  {
+    id: "dashboard",
+    name: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/admin",
+  },
+
+  {
+    id: "users",
+    name: "Users",
+    icon: UserCog,
+    path: "/admin/users",
+  },
+
+  {
+    id: "areas",
+    name: "Areas",
+    icon: MapPin,
+    path: "/admin/areas",
+  },
+
+  {
+    id: "categories",
+    name: "Categories",
+    icon: Tag,
+    path: "/admin/categories",
+  },
+
+  {
+    id: "leads",
+    name: "Lead Management",
+    icon: Users,
+    path: "/admin/leads",
+  },
+
+  {
+    id: "offline-enquiry",
+    name: "Offline Enquiry",
+    icon: FileSpreadsheet,
+    path: "/admin/offline-enquiry",
+  },
+
+  {
+    id: "upload",
+    name: "Excel Upload",
+    icon: Upload,
+    path: "/admin/upload",
+  },
+
+  {
+    id: "reports",
+    name: "Reports",
+    icon: BarChart2,
+    path: "/admin/reports",
+  },
+];
+
+const bottomMenu = [
+  {
+    id: "settings",
+    name: "Settings",
+    icon: Settings,
+    path: "/admin/settings",
+  },
+];
 
 const AdminLayout = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
