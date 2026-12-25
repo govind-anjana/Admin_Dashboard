@@ -28,3 +28,7 @@ dist-ssr
 .DS_Store
 .AppleDouble
 .LSOverride
+
+
+.env
+env
