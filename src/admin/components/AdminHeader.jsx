@@ -13,9 +13,17 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { layout } from "@/lib/theme"
 import { cn } from "@/lib/utils"
+import { useNavigate } from "react-router-dom"
+import { AUTH_STORAGE_KEY } from "../../pages/Login/LoginPage"
 
 const AdminHeader = () => {
   const [notifications] = useState(5) // Mock notification count
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    localStorage.removeItem(AUTH_STORAGE_KEY)
+    navigate("/login", { replace: true })
+  }
 
   return (
     <header
@@ -82,7 +90,7 @@ const AdminHeader = () => {
               <DropdownMenuItem>Profile</DropdownMenuItem>
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive">
+              <DropdownMenuItem className="text-destructive" onClick={handleLogout}>
                 Logout
               </DropdownMenuItem>
             </DropdownMenuContent>

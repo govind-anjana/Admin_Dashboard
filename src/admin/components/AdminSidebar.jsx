@@ -17,13 +17,20 @@ import {
   Wallet,
   Percent,
 } from "lucide-react"
-import { NavLink, useLocation } from "react-router-dom"
+import { NavLink, useLocation, useNavigate } from "react-router-dom"
 import { cn } from "@/lib/utils"
+import { AUTH_STORAGE_KEY } from "../../pages/Login/LoginPage"
 
 const AdminSidebar = ({ onMobileClose }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [openSubMenu, setOpenSubMenu] = useState(null)
   const location = useLocation()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    localStorage.removeItem(AUTH_STORAGE_KEY)
+    navigate("/login", { replace: true })
+  }
 
   // Auto-expand submenu if current path matches
   useEffect(() => {
@@ -312,6 +319,7 @@ const AdminSidebar = ({ onMobileClose }) => {
       {/* Logout */}
       <div className="border-t border-gray-800/50 p-4 shrink-0">
         <button
+          onClick={handleLogout}
           className={cn(
             "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200",
             "text-sm font-medium text-gray-300 hover:bg-red-500/10 hover:text-red-400",

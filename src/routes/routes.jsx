@@ -11,15 +11,19 @@ import CommissionsPage from "../admin/pages/financial/commissions/CommissionsPag
 import KYCPage from "../admin/pages/kyc/KYCPage"
 import SettingsPage from "../admin/pages/settings/SettingsPage"
 import AuditPage from "../admin/pages/audit/AuditPage"
+import LoginPage, { isAuthenticated } from "../pages/Login/LoginPage"
+
+const ProtectedRoute = ({ children }) =>
+  isAuthenticated() ? children : <Navigate to="/login" replace />
 
 const AllRoutes = () => {
   return (
     <Routes>
-      {/* Redirect root to admin dashboard */}
-      <Route path="/" element={<Navigate to="/admin" replace />} />
+      <Route path="/" element={<Navigate to={isAuthenticated() ? "/admin" : "/login"} replace />} />
+      <Route path="/login" element={<LoginPage />} />
 
       {/* Admin Routes */}
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
         <Route index element={<Dashboard />} />
         
         {/* User Management */}
